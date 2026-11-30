@@ -1,3 +1,6 @@
+//? Estado de la app
+let paleta = [];
+
 //? funciones para generar color HSL aleatorio
 function obtenerEnteroAleatorio(min, max) {
   const enteroAleatorio = Math.floor(Math.random() * (max - min + 1)) + min;
@@ -16,10 +19,10 @@ function formatearHSL(color) {
 }
 
 function numeroAHex(valor) {
-  return valor.toString(16).padStart(2, "0"); //Primero convierto el número decimal a heza y luego lo completo con 0
+  return valor.toString(16).padStart(2, "0"); //Primero convierto el número decimal a hexa y luego lo completo con 0
 }
 
-//? funcion para convertir de RGB a HEXA
+//? funcion para convertir de HSL a HEXA
 function hslAHex({ h, s, l }) {
   s = s / 100;
   l = l / 100;
@@ -34,3 +37,37 @@ function hslAHex({ h, s, l }) {
 
   return `#${canal(0)}${canal(8)}${canal(4)}`;
 }
+//? funciones de la paleta
+
+function generarPaleta(cantidad) {
+  const colores = [];
+  for (let i = 0; i < cantidad; i++) {
+    const color = generarColorHSL();
+    const item = { hsl: color, bloqueado: false };
+    colores.push(item);
+  }
+  return colores;
+}
+
+function renderizarPaleta() {
+  const contenedor = document.getElementById("palette"); // el id de tu div en el HTML
+  contenedor.innerHTML = "";
+
+  for (const item of paleta) {
+    const tarjeta = document.createElement("div");
+    tarjeta.classList.add("color-card");
+
+    const muestra = document.createElement("div");
+    muestra.classList.add("color-swatch");
+    muestra.style.backgroundColor = formatearHSL(item.hsl); 
+
+    const codigo = document.createElement("p");
+    codigo.classList.add("color-code");
+    codigo.textContent = hslAHex(item.hsl); 
+
+    tarjeta.appendChild(muestra); 
+    tarjeta.appendChild(codigo); 
+    contenedor.appendChild(tarjeta); 
+  }
+}
+
