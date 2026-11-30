@@ -25,7 +25,7 @@ Aplicación web estática e interactiva que genera paletas de colores aleatorias
 
 ## 📁 Estructura del proyecto
 
-```
+```text
 ProyectoM1_LuisinaMuller/
 ├── index.html       → estructura de la página
 ├── css/
