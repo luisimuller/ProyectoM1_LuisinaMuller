@@ -167,3 +167,30 @@ footer {
   color: var(--color-text-muted);
   font-size: 0.9rem;
 }
+/* ===== Paleta ===== */
+#palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.color-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.color-swatch {
+  height: 120px;
+}
+
+.color-code {
+  margin: 0;
+  padding: 0.75rem;
+  text-align: center;
+  font-family: monospace;
+  font-size: 1rem;
+  color: var(--color-text);
+}
