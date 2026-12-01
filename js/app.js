@@ -39,6 +39,7 @@ function hslAHex({ h, s, l }) {
 }
 //? funciones de la paleta
 
+//?Funcion que le agrega los colores aleatorios a la paleta
 function generarPaleta(cantidad) {
   const colores = [];
   for (let i = 0; i < cantidad; i++) {
@@ -70,4 +71,17 @@ function renderizarPaleta() {
     contenedor.appendChild(tarjeta); 
   }
 }
+
+//? Funcion para generar la paleta en funcion de la eleccion del usuario
+const selectTamano = document.getElementById("palette-size");
+const botonGenerar = document.getElementById("generate-btn");
+function manejarGenerar(){
+  console.log("Hizo click")
+  const cantidad=Number(selectTamano.value);
+  paleta=generarPaleta(cantidad);
+  renderizarPaleta();
+
+}
+botonGenerar.addEventListener("click",manejarGenerar);
+
 
