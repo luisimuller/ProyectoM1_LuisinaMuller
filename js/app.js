@@ -1,10 +1,12 @@
 //? ===== Estado de la app =====
 let paleta = [];
+let paletasGuardadas = [];
 
 //? ===== Elementos del DOM =====
 const contenedorPaleta = document.getElementById("palette");
 const selectTamano = document.getElementById("palette-size");
 const botonGenerar = document.getElementById("generate-btn");
+const botonGuardar = document.getElementById("save-btn");
 const radiosFormato = document.querySelectorAll('input[name="color-format"]');
 const toast = document.getElementById("toast");
 
@@ -148,8 +150,22 @@ function manejarGenerar() {
   }
 }
 
+function guardarPaleta() {
+    // 1. Armo un array solo con los hsl de la paleta actual
+    const colores = [];
+    for (const item of paleta) {
+      colores.push(item.hsl);
+    }
+    // 2. Agrego esa paleta a la lista de guardadas
+    paletasGuardadas.push(colores);
+    // 3. Guardo la lista completa en localStorage
+    localStorage.setItem("chromia-paletas", JSON.stringify(paletasGuardadas));
+    // 4. Avisar con el toast
+    mostrarToast("Paleta guardada");
+  }
 //? ===== Eventos =====
 botonGenerar.addEventListener("click", manejarGenerar);
+botonGuardar.addEventListener("click", guardarPaleta);
 
 for (const radio of radiosFormato) {
   radio.addEventListener("change", renderizarPaleta);
