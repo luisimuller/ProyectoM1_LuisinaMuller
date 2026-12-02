@@ -12,7 +12,7 @@ Aplicación web estática e interactiva que genera paletas de colores aleatorias
 - [x] Microfeedback visual (toast)
 - [x] Copiar el código HEX al portapapeles
 - [x] Bloqueo de colores
-- [ ] Guardado de paletas en localStorage
+- [X] Guardado de paletas en localStorage
 - [ ] Animaciones sutiles
 
 ## 🛠️ Tecnologías
@@ -96,6 +96,7 @@ Como es una app estática (HTML, CSS y JS sin dependencias), no requiere build. 
 - **Eventos:** `click` en el botón para generar y `change` en los radios de formato para redibujar. El valor del `<select>` se convierte con `Number()`, porque los formularios siempre devuelven texto.
 - **Toast reutilizable:** `mostrarToast(mensaje)` agrega y quita una clase con `classList` y `setTimeout`; la animación de entrada y salida la resuelve el CSS con `transition`.
 - **Bloqueo de colores:** cada tarjeta tiene un botón de candado (con `aria-pressed` y `aria-label`) que alterna el estado `bloqueado` del color. Al generar, los colores bloqueados se conservan en su posición y solo se reemplazan los demás. Si al reducir la cantidad se descartan colores bloqueados, el toast avisa cuántos.
+- **Paletas guardadas (localStorage):** la lista se guarda como texto con `JSON.stringify` y se recupera con `JSON.parse` al iniciar (con `[]` como valor por defecto). Cada paleta guardada se muestra como una tira de colores y se puede eliminar; después de cada cambio se vuelve a guardar la lista completa.
 - **Código organizado por secciones:** estado, elementos del DOM, utilidades, colores, paleta, toast, manejadores y eventos.
 
 ### Convenciones de código
