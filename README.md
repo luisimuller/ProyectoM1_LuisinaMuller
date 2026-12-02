@@ -2,14 +2,14 @@
 
 Aplicación web estática e interactiva que genera paletas de colores aleatorias con un solo clic. Desarrollada como Proyecto Integrador del Módulo 1 de la carrera Full Stack de Henry, a partir del brief de la agencia de branding ficticia **Colorfly Studio**.
 
-🔗 **Demo:** _(pendiente – GitHub Pages)_
+🔗 **Demo:** [Ver Chromia Studio en vivo](https://luisimuller.github.io/ProyectoM1_LuisinaMuller/)
 
 ## ✨ Funcionalidades
 
-- [ ] Generación de paletas aleatorias con el botón "Generar paleta"
-- [ ] Selección de tamaño: 6, 8 o 9 colores
-- [ ] Visualización de cada color en formato HSL y HEX
-- [ ] Microfeedback visual (toast)
+- [x] Generación de paletas aleatorias con el botón "Generar paleta"
+- [x] Selección de tamaño: 6, 8 o 9 colores
+- [x] Visualización de cada color en formato HSL y HEX
+- [x] Microfeedback visual (toast)
 - [ ] Copiar el código HEX al portapapeles
 - [ ] Bloqueo de colores
 - [ ] Guardado de paletas en localStorage
@@ -49,7 +49,14 @@ No requiere instalación de dependencias.
 
 ## 🚀 Despliegue
 
-> 🚧 Pendiente: pasos para publicar en GitHub Pages.
+La app está publicada con **GitHub Pages**, directamente desde la rama `main`:
+
+1. En el repositorio, ir a **Settings → Pages**.
+2. En **Source**, elegir **Deploy from a branch**.
+3. Seleccionar la rama `main` y la carpeta `/ (root)`, y guardar.
+4. En uno o dos minutos, el sitio queda disponible en `https://<usuario>.github.io/<repositorio>/`.
+
+Como es una app estática (HTML, CSS y JS sin dependencias), no requiere build. Cada `git push` a `main` actualiza la demo automáticamente.
 
 ## 🧠 Decisiones técnicas
 
@@ -81,10 +88,18 @@ No requiere instalación de dependencias.
 - Los colores se guardan como datos "en crudo" (`{ h, s, l }`) y se formatean recién al mostrarlos.
 - Conversión HSL → HEX basada en el [algoritmo estándar](https://en.wikipedia.org/wiki/HSL_and_HSV#HSL_to_RGB_alternative).
 
+### Lógica de la interfaz (DOM y eventos)
+
+- **Estado separado de la vista:** la paleta vive en un array de objetos (`{ hsl, bloqueado }`). `generarPaleta()` crea los datos y `renderizarPaleta()` solo los dibuja. Gracias a esto, al cambiar entre HSL y HEX se vuelve a dibujar la misma paleta sin generar colores nuevos.
+- **Render dinámico:** cada tarjeta se crea con `createElement` y se agrega al contenedor con `appendChild`. El color de cada muestra se asigna con `style.backgroundColor` desde JavaScript porque es aleatorio y no puede definirse de antemano en el CSS; el resto del estilo está en `styles.css`, mediante clases.
+- **Eventos:** `click` en el botón para generar y `change` en los radios de formato para redibujar. El valor del `<select>` se convierte con `Number()`, porque los formularios siempre devuelven texto.
+- **Toast reutilizable:** `mostrarToast(mensaje)` agrega y quita una clase con `classList` y `setTimeout`; la animación de entrada y salida la resuelve el CSS con `transition`.
+- **Código organizado por secciones:** estado, elementos del DOM, utilidades, colores, paleta, toast, manejadores y eventos.
+
 ### Convenciones de código
 
 - HTML y CSS con identificadores en inglés; funciones y variables de JavaScript en español, en camelCase.
-- Commits siguiendo [Conventional Commits](https://www.conventionalcommits.org/es/) (`feat`, `style`, `fix`, `docs`, `chore`).
+- Commits siguiendo [Conventional Commits](https://www.conventionalcommits.org/es/) (`feat`, `style`, `fix`, `docs`, `refactor`, `chore`).
 
 ## 🤖 Uso de IA
 
