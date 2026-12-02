@@ -10,7 +10,7 @@ Aplicación web estática e interactiva que genera paletas de colores aleatorias
 - [x] Selección de tamaño: 6, 8 o 9 colores
 - [x] Visualización de cada color en formato HSL y HEX
 - [x] Microfeedback visual (toast)
-- [ ] Copiar el código HEX al portapapeles
+- [x] Copiar el código HEX al portapapeles
 - [ ] Bloqueo de colores
 - [ ] Guardado de paletas en localStorage
 - [ ] Animaciones sutiles
@@ -73,6 +73,7 @@ Como es una app estática (HTML, CSS y JS sin dependencias), no requiere build. 
 - **Foco visible** con `:focus-visible` para la navegación por teclado.
 - El toast usa `aria-live="polite"`, para que los lectores de pantalla anuncien los mensajes.
 - Atributo `lang="es"` en el documento.
+- Cada muestra de color es un `<button>` con `aria-label` ("Copiar #xxxxxx"), por lo que se puede copiar también con el teclado (Tab + Enter).
 
 ### Diseño y paleta de marca
 
