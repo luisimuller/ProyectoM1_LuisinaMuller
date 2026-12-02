@@ -132,9 +132,20 @@ function mostrarToast(mensaje) {
 //? ===== Manejadores de eventos =====
 function manejarGenerar() {
   const cantidad = Number(selectTamano.value);
+  let descartados = 0;
+  for (let i = cantidad; i < paleta.length; i++) {
+    if (paleta[i].bloqueado) {
+      descartados++;
+    }
+  }
+
   paleta = generarPaleta(cantidad);
   renderizarPaleta();
-  mostrarToast("¡Paleta generada!");
+  if (descartados !== 0) {
+    mostrarToast(`Se descartaron ${descartados} colores bloqueados`);
+  } else {
+    mostrarToast("¡Paleta generada!");
+  }
 }
 
 //? ===== Eventos =====
