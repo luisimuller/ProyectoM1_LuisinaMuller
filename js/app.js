@@ -121,3 +121,7 @@ botonGenerar.addEventListener("click", manejarGenerar);
 for (const radio of radiosFormato) {
   radio.addEventListener("change", renderizarPaleta);
 }
+
+//? ===== Inicio =====
+paleta = generarPaleta(Number(selectTamano.value));
+renderizarPaleta();
