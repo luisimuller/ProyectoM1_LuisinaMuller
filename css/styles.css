@@ -152,6 +152,10 @@ button:hover {
   transition: opacity 0.3s ease;
   border-left: 4px solid var(--color-accent);
 }
+#toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
 
 #toast.show {
   opacity: 1;
