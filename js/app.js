@@ -51,8 +51,9 @@ function generarPaleta(cantidad) {
 }
 
 function renderizarPaleta() {
-  const contenedor = document.getElementById("palette"); // el id de tu div en el HTML
+  const contenedor = document.getElementById("palette");
   contenedor.innerHTML = "";
+  const tipo = obtenerFormato();
 
   for (const item of paleta) {
     const tarjeta = document.createElement("div");
@@ -60,28 +61,44 @@ function renderizarPaleta() {
 
     const muestra = document.createElement("div");
     muestra.classList.add("color-swatch");
-    muestra.style.backgroundColor = formatearHSL(item.hsl); 
+    muestra.style.backgroundColor = formatearHSL(item.hsl);
 
     const codigo = document.createElement("p");
     codigo.classList.add("color-code");
-    codigo.textContent = hslAHex(item.hsl); 
+    if (tipo === "hsl") {
+      codigo.textContent = formatearHSL(item.hsl);
+    } else {
+      codigo.textContent = hslAHex(item.hsl);
+    }
 
-    tarjeta.appendChild(muestra); 
-    tarjeta.appendChild(codigo); 
-    contenedor.appendChild(tarjeta); 
+    tarjeta.appendChild(muestra);
+    tarjeta.appendChild(codigo);
+    contenedor.appendChild(tarjeta);
   }
 }
 
-//? Funcion para generar la paleta en funcion de la eleccion del usuario
+function obtenerFormato() {
+  const tipoSeleccionado = document.querySelector(
+    'input[name="color-format"]:checked',
+  ).value;
+  return tipoSeleccionado;
+}
+
+//? Elementos del DOM seleccionados
 const selectTamano = document.getElementById("palette-size");
 const botonGenerar = document.getElementById("generate-btn");
-function manejarGenerar(){
-  console.log("Hizo click")
-  const cantidad=Number(selectTamano.value);
-  paleta=generarPaleta(cantidad);
+const radiosFormato = document.querySelectorAll('input[name="color-format"]');
+
+//? Funcion para generar la paleta en funcion de la eleccion del usuario
+function manejarGenerar() {
+  /* console.log("Hizo click"); */
+  const cantidad = Number(selectTamano.value);
+  paleta = generarPaleta(cantidad);
   renderizarPaleta();
-
 }
-botonGenerar.addEventListener("click",manejarGenerar);
 
-
+//? Evento del DOM
+botonGenerar.addEventListener("click", manejarGenerar);
+for (const radio of radiosFormato) {
+  radio.addEventListener("change", renderizarPaleta);
+}
