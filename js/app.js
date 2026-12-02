@@ -6,6 +6,7 @@ const contenedorPaleta = document.getElementById("palette");
 const selectTamano = document.getElementById("palette-size");
 const botonGenerar = document.getElementById("generate-btn");
 const radiosFormato = document.querySelectorAll('input[name="color-format"]');
+const toast = document.getElementById("toast");
 
 //? ===== Utilidades =====
 function obtenerEnteroAleatorio(min, max) {
@@ -91,13 +92,21 @@ function renderizarPaleta() {
 }
 
 //? ===== Toast (microfeedback) =====
-// acá va tu función mostrarToast(mensaje)
+function mostrarToast(mensaje) {
+  toast.textContent = mensaje;
+  toast.classList.add("visible");
+  setTimeout(() => {
+    toast.classList.remove("visible");
+  }, 3000);
+  
+}
 
 //? ===== Manejadores de eventos =====
 function manejarGenerar() {
   const cantidad = Number(selectTamano.value);
   paleta = generarPaleta(cantidad);
   renderizarPaleta();
+  mostrarToast("¡Paleta generada!");
 }
 
 //? ===== Eventos =====
