@@ -1,6 +1,7 @@
 //? ===== Estado de la app =====
 let paleta = [];
-let paletasGuardadas = [];
+let paletasGuardadas =
+  JSON.parse(localStorage.getItem("chromia-paletas")) || [];
 
 //? ===== Elementos del DOM =====
 const contenedorPaleta = document.getElementById("palette");
@@ -8,6 +9,7 @@ const selectTamano = document.getElementById("palette-size");
 const botonGenerar = document.getElementById("generate-btn");
 const botonGuardar = document.getElementById("save-btn");
 const radiosFormato = document.querySelectorAll('input[name="color-format"]');
+const listaGuardadas = document.getElementById("saved-palettes");
 const toast = document.getElementById("toast");
 
 //? ===== Utilidades =====
@@ -122,6 +124,56 @@ function renderizarPaleta() {
   }
 }
 
+function guardarEnStorage() {
+  localStorage.setItem("chromia-paletas", JSON.stringify(paletasGuardadas));
+}
+
+function renderizarGuardadas() {
+  listaGuardadas.innerHTML = "";
+
+  if (paletasGuardadas.length === 0) {
+    const vacio = document.createElement("li");
+    vacio.classList.add("saved-empty");
+    vacio.textContent = "Todavía no guardaste ninguna paleta.";
+    listaGuardadas.appendChild(vacio);
+    return;
+  }
+
+  // 🆕 for clásico: necesitamos la posición (i) para poder eliminar
+  for (let i = 0; i < paletasGuardadas.length; i++) {
+    const paletaGuardada = paletasGuardadas[i];
+
+    const fila = document.createElement("li");
+    fila.classList.add("saved-item");
+
+    // Tira con los colores de esta paleta
+    const muestras = document.createElement("div");
+    muestras.classList.add("saved-swatches");
+    for (const color of paletaGuardada) {
+      const cuadradito = document.createElement("span");
+      cuadradito.style.backgroundColor = formatearHSL(color);
+      muestras.appendChild(cuadradito);
+    }
+
+    // 🆕 Botón para eliminar esta paleta
+    const botonEliminar = document.createElement("button");
+    botonEliminar.type = "button";
+    botonEliminar.classList.add("saved-delete");
+    botonEliminar.textContent = "Eliminar";
+    botonEliminar.setAttribute("aria-label", `Eliminar paleta ${i + 1}`);
+    botonEliminar.addEventListener("click", () => {
+      paletasGuardadas.splice(i, 1);
+      guardarEnStorage();
+      renderizarGuardadas();
+      mostrarToast("Paleta eliminada");
+    });
+
+    fila.appendChild(muestras);
+    fila.appendChild(botonEliminar);
+    listaGuardadas.appendChild(fila);
+  }
+}
+
 //? ===== Toast (microfeedback) =====
 function mostrarToast(mensaje) {
   toast.textContent = mensaje;
@@ -151,18 +203,20 @@ function manejarGenerar() {
 }
 
 function guardarPaleta() {
-    // 1. Armo un array solo con los hsl de la paleta actual
-    const colores = [];
-    for (const item of paleta) {
-      colores.push(item.hsl);
-    }
-    // 2. Agrego esa paleta a la lista de guardadas
-    paletasGuardadas.push(colores);
-    // 3. Guardo la lista completa en localStorage
-    localStorage.setItem("chromia-paletas", JSON.stringify(paletasGuardadas));
-    // 4. Avisar con el toast
-    mostrarToast("Paleta guardada");
+  // 1. Armo un array solo con los hsl de la paleta actual
+  const colores = [];
+  for (const item of paleta) {
+    colores.push(item.hsl);
   }
+  // 2. Agrego esa paleta a la lista de guardadas
+  paletasGuardadas.push(colores);
+  // 3. Guardo la lista completa en localStorage
+  guardarEnStorage();
+  renderizarGuardadas();
+  // 4. Avisar con el toast
+  mostrarToast("Paleta guardada");
+}
+
 //? ===== Eventos =====
 botonGenerar.addEventListener("click", manejarGenerar);
 botonGuardar.addEventListener("click", guardarPaleta);
@@ -174,3 +228,4 @@ for (const radio of radiosFormato) {
 //? ===== Inicio =====
 paleta = generarPaleta(Number(selectTamano.value));
 renderizarPaleta();
+renderizarGuardadas();
