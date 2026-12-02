@@ -73,13 +73,15 @@ function renderizarPaleta() {
     const tarjeta = document.createElement("div");
     tarjeta.classList.add("color-card");
 
-    const muestra = document.createElement("div");
+    const muestra = document.createElement("button");
+    muestra.type = "button";
+    const hex = hslAHex(item.hsl);
+    muestra.setAttribute("aria-label", `Copiar ${hex}`);
     muestra.classList.add("color-swatch");
     muestra.style.backgroundColor = formatearHSL(item.hsl);
     muestra.addEventListener("click", () => {
-       const hex= hslAHex(item.hsl);
-       navigator.clipboard.writeText(hex);
-       mostrarToast(`${hex} copiado`);
+      navigator.clipboard.writeText(hex);
+      mostrarToast(`${hex} copiado`);
     });
 
     const codigo = document.createElement("p");
@@ -87,7 +89,7 @@ function renderizarPaleta() {
     if (tipo === "hsl") {
       codigo.textContent = formatearHSL(item.hsl);
     } else {
-      codigo.textContent = hslAHex(item.hsl);
+      codigo.textContent = hex;
     }
 
     tarjeta.appendChild(muestra);

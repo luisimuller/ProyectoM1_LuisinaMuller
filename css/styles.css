@@ -167,7 +167,21 @@ button:hover {
 }
 
 .color-swatch {
+  display: block;
+  width: 100%;
   height: 120px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.color-swatch:hover {
+  filter: brightness(1.08);
+}
+
+.color-swatch:focus-visible {
+  outline-offset: -4px;
 }
 
 .color-code {
@@ -193,7 +207,9 @@ button:hover {
   box-shadow: var(--shadow);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
 
 #toast.visible {
