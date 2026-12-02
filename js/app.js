@@ -1,28 +1,36 @@
-//? Estado de la app
+//? ===== Estado de la app =====
 let paleta = [];
 
-//? funciones para generar color HSL aleatorio
+//? ===== Elementos del DOM =====
+const contenedorPaleta = document.getElementById("palette");
+const selectTamano = document.getElementById("palette-size");
+const botonGenerar = document.getElementById("generate-btn");
+const radiosFormato = document.querySelectorAll('input[name="color-format"]');
+
+//? ===== Utilidades =====
 function obtenerEnteroAleatorio(min, max) {
   const enteroAleatorio = Math.floor(Math.random() * (max - min + 1)) + min;
   return enteroAleatorio;
 }
 
+//? ===== Colores: generar, formatear y convertir =====
 function generarColorHSL() {
   const h = obtenerEnteroAleatorio(0, 359);
   const s = obtenerEnteroAleatorio(50, 90);
   const l = obtenerEnteroAleatorio(35, 75);
   return { h, s, l };
 }
-//? funciones para formatear y convertir colores.
+
 function formatearHSL(color) {
   return `hsl(${color.h}, ${color.s}%, ${color.l}%)`;
 }
 
+// Convierte un número de 0 a 255 en hexadecimal de 2 dígitos
 function numeroAHex(valor) {
-  return valor.toString(16).padStart(2, "0"); //Primero convierto el número decimal a hexa y luego lo completo con 0
+  return valor.toString(16).padStart(2, "0");
 }
 
-//? funcion para convertir de HSL a HEXA
+// Fórmula estándar HSL → RGB, devuelve el color en formato HEX
 function hslAHex({ h, s, l }) {
   s = s / 100;
   l = l / 100;
@@ -37,9 +45,8 @@ function hslAHex({ h, s, l }) {
 
   return `#${canal(0)}${canal(8)}${canal(4)}`;
 }
-//? funciones de la paleta
 
-//?Funcion que le agrega los colores aleatorios a la paleta
+//? ===== Paleta =====
 function generarPaleta(cantidad) {
   const colores = [];
   for (let i = 0; i < cantidad; i++) {
@@ -50,10 +57,16 @@ function generarPaleta(cantidad) {
   return colores;
 }
 
+function obtenerFormato() {
+  const tipoSeleccionado = document.querySelector(
+    'input[name="color-format"]:checked',
+  ).value;
+  return tipoSeleccionado;
+}
+
 function renderizarPaleta() {
-  const contenedor = document.getElementById("palette");
-  contenedor.innerHTML = "";
   const tipo = obtenerFormato();
+  contenedorPaleta.innerHTML = "";
 
   for (const item of paleta) {
     const tarjeta = document.createElement("div");
@@ -73,32 +86,23 @@ function renderizarPaleta() {
 
     tarjeta.appendChild(muestra);
     tarjeta.appendChild(codigo);
-    contenedor.appendChild(tarjeta);
+    contenedorPaleta.appendChild(tarjeta);
   }
 }
 
-function obtenerFormato() {
-  const tipoSeleccionado = document.querySelector(
-    'input[name="color-format"]:checked',
-  ).value;
-  return tipoSeleccionado;
-}
+//? ===== Toast (microfeedback) =====
+// acá va tu función mostrarToast(mensaje)
 
-//? Elementos del DOM seleccionados
-const selectTamano = document.getElementById("palette-size");
-const botonGenerar = document.getElementById("generate-btn");
-const radiosFormato = document.querySelectorAll('input[name="color-format"]');
-
-//? Funcion para generar la paleta en funcion de la eleccion del usuario
+//? ===== Manejadores de eventos =====
 function manejarGenerar() {
-  /* console.log("Hizo click"); */
   const cantidad = Number(selectTamano.value);
   paleta = generarPaleta(cantidad);
   renderizarPaleta();
 }
 
-//? Evento del DOM
+//? ===== Eventos =====
 botonGenerar.addEventListener("click", manejarGenerar);
+
 for (const radio of radiosFormato) {
   radio.addEventListener("change", renderizarPaleta);
 }
