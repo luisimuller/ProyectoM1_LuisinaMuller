@@ -76,6 +76,11 @@ function renderizarPaleta() {
     const muestra = document.createElement("div");
     muestra.classList.add("color-swatch");
     muestra.style.backgroundColor = formatearHSL(item.hsl);
+    muestra.addEventListener("click", () => {
+       const hex= hslAHex(item.hsl);
+       navigator.clipboard.writeText(hex);
+       mostrarToast(`${hex} copiado`);
+    });
 
     const codigo = document.createElement("p");
     codigo.classList.add("color-code");
@@ -98,7 +103,6 @@ function mostrarToast(mensaje) {
   setTimeout(() => {
     toast.classList.remove("visible");
   }, 3000);
-  
 }
 
 //? ===== Manejadores de eventos =====
