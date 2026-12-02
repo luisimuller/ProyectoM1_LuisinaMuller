@@ -51,9 +51,13 @@ function hslAHex({ h, s, l }) {
 function generarPaleta(cantidad) {
   const colores = [];
   for (let i = 0; i < cantidad; i++) {
-    const color = generarColorHSL();
-    const item = { hsl: color, bloqueado: false };
-    colores.push(item);
+    if (paleta[i] && paleta[i].bloqueado) {
+      colores.push(paleta[i]);
+    } else {
+      const color = generarColorHSL();
+      const item = { hsl: color, bloqueado: false };
+      colores.push(item);
+    }
   }
   return colores;
 }
@@ -83,6 +87,23 @@ function renderizarPaleta() {
       navigator.clipboard.writeText(hex);
       mostrarToast(`${hex} copiado`);
     });
+    const candado = document.createElement("button");
+    candado.type = "button";
+    candado.classList.add("lock-btn");
+
+    if (item.bloqueado) {
+      candado.textContent = "🔒";
+      candado.setAttribute("aria-label", `Desbloquear ${hex}`);
+    } else {
+      candado.textContent = "🔓";
+      candado.setAttribute("aria-label", `Bloquear ${hex}`);
+    }
+    candado.setAttribute("aria-pressed", item.bloqueado);
+
+    candado.addEventListener("click", () => {
+      item.bloqueado = !item.bloqueado;
+      renderizarPaleta();
+    });
 
     const codigo = document.createElement("p");
     codigo.classList.add("color-code");
@@ -93,6 +114,7 @@ function renderizarPaleta() {
     }
 
     tarjeta.appendChild(muestra);
+    tarjeta.appendChild(candado);
     tarjeta.appendChild(codigo);
     contenedorPaleta.appendChild(tarjeta);
   }
