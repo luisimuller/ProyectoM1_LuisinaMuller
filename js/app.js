@@ -139,7 +139,7 @@ function renderizarGuardadas() {
     return;
   }
 
-  // 🆕 for clásico: necesitamos la posición (i) para poder eliminar
+  // 🆕  necesitamos la posición (i) para poder eliminar
   for (let i = 0; i < paletasGuardadas.length; i++) {
     const paletaGuardada = paletasGuardadas[i];
 
@@ -154,6 +154,22 @@ function renderizarGuardadas() {
       cuadradito.style.backgroundColor = formatearHSL(color);
       muestras.appendChild(cuadradito);
     }
+    // Botón para cargar esta paleta en "Tu paleta"
+    const botonCargar = document.createElement("button");
+    botonCargar.type = "button";
+    botonCargar.classList.add("saved-load");
+    botonCargar.textContent = "Cargar";
+    botonCargar.setAttribute("aria-label", `Cargar paleta ${i + 1}`);
+    botonCargar.addEventListener("click", () => {
+      const nuevaPaleta = [];
+      for (const color of paletaGuardada) {
+        nuevaPaleta.push({ hsl: color, bloqueado: false });
+      }
+      paleta = nuevaPaleta;
+      selectTamano.value = nuevaPaleta.length;
+      renderizarPaleta();
+      mostrarToast("Paleta cargada");
+    });
 
     // 🆕 Botón para eliminar esta paleta
     const botonEliminar = document.createElement("button");
@@ -169,6 +185,7 @@ function renderizarGuardadas() {
     });
 
     fila.appendChild(muestras);
+    fila.appendChild(botonCargar);
     fila.appendChild(botonEliminar);
     listaGuardadas.appendChild(fila);
   }
