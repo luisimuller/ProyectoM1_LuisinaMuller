@@ -4,6 +4,17 @@ Aplicación web estática e interactiva que genera paletas de colores aleatorias
 
 🔗 **Demo:** [Ver Chromia Studio en vivo](https://luisimuller.github.io/ProyectoM1_LuisinaMuller/)
 
+## 📑 Índice
+
+- [Funcionalidades](#-funcionalidades)
+- [Tecnologías](#️-tecnologías)
+- [Estructura del proyecto](#-estructura-del-proyecto)
+- [Cómo ejecutarlo localmente](#️-cómo-ejecutarlo-localmente)
+- [Despliegue](#-despliegue)
+- [Decisiones técnicas](#-decisiones-técnicas)
+- [Uso de IA](#-uso-de-ia)
+- [Autora](#-autora)
+
 ## ✨ Funcionalidades
 
 - [x] Generación de paletas aleatorias con el botón "Generar paleta"
@@ -14,6 +25,7 @@ Aplicación web estática e interactiva que genera paletas de colores aleatorias
 - [x] Bloqueo de colores
 - [x] Guardado de paletas en localStorage
 - [x] Animaciones sutiles
+[⬆️ Volver al índice](#-índice)
 
 ## 🛠️ Tecnologías
 
@@ -22,6 +34,7 @@ Aplicación web estática e interactiva que genera paletas de colores aleatorias
 - JavaScript vanilla (DOM, eventos)
 - Git y GitHub
 - GitHub Pages
+[⬆️ Volver al índice](#-índice)
 
 ## 📁 Estructura del proyecto
 
@@ -57,6 +70,7 @@ La app está publicada con **GitHub Pages**, directamente desde la rama `main`:
 4. En uno o dos minutos, el sitio queda disponible en `https://<usuario>.github.io/<repositorio>/`.
 
 Como es una app estática (HTML, CSS y JS sin dependencias), no requiere build. Cada `git push` a `main` actualiza la demo automáticamente.
+[⬆️ Volver al índice](#-índice)
 
 ## 🧠 Decisiones técnicas
 
@@ -66,6 +80,7 @@ Como es una app estática (HTML, CSS y JS sin dependencias), no requiere build. 
 - **`<section>` vs `<div>`:** se usó `<section>` para la configuración y para la paleta, porque cada una es un bloque temático con su propio título. Se usó `<div>` para el contenedor de colores y el toast, porque son contenedores técnicos que llena el JavaScript.
 - **Radio buttons agrupados en `<fieldset>` + `<legend>`** para el formato de color: son solo dos opciones excluyentes y el legend le da contexto al lector de pantalla.
 - **Script con `defer`:** el JS se ejecuta cuando el HTML ya está completo, así encuentra los elementos del DOM.
+[⬆️ Volver al índice](#-índice)
 
 ### Accesibilidad
 
@@ -75,6 +90,7 @@ Como es una app estática (HTML, CSS y JS sin dependencias), no requiere build. 
 - Atributo `lang="es"` en el documento.
 - Cada muestra de color es un `<button>` con `aria-label` ("Copiar #xxxxxx"), por lo que se puede copiar también con el teclado (Tab + Enter).
 - Se respeta la preferencia de **movimiento reducido** del sistema (`prefers-reduced-motion`), desactivando animaciones y transiciones.
+[⬆️ Volver al índice](#-índice)
 
 ### Diseño y paleta de marca
 
@@ -83,12 +99,14 @@ Como es una app estática (HTML, CSS y JS sin dependencias), no requiere build. 
 - Todos los pares texto/fondo verificados con **contraste ≥ 4.5:1** (WCAG AA) con [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/).
 - El amarillo se usa solo como acento decorativo o sobre fondos oscuros, por su bajo contraste sobre fondos claros.
 - Variables CSS en `:root` para centralizar colores, radios y sombras.
+[⬆️ Volver al índice](#-índice)
 
 ### Lógica de generación de colores
 
 - Los colores se generan en **HSL** con rangos acotados: tono 0–359, saturación 50–90 % y luminosidad 35–75 %. Así se evitan colores grisáceos, casi negros o casi blancos, que no sirven para propuestas de branding.
 - Los colores se guardan como datos "en crudo" (`{ h, s, l }`) y se formatean recién al mostrarlos.
 - Conversión HSL → HEX basada en el [algoritmo estándar](https://en.wikipedia.org/wiki/HSL_and_HSV#HSL_to_RGB_alternative).
+[⬆️ Volver al índice](#-índice)
 
 ### Lógica de la interfaz (DOM y eventos)
 
@@ -100,15 +118,18 @@ Como es una app estática (HTML, CSS y JS sin dependencias), no requiere build. 
 - **Paletas guardadas (localStorage):** la lista se guarda como texto con `JSON.stringify` y se recupera con `JSON.parse` al iniciar (con `[]` como valor por defecto). Cada paleta guardada se muestra como una tira de colores y se puede eliminar; después de cada cambio se vuelve a guardar la lista completa.
 - **Animaciones sutiles:** las tarjetas aparecen en cascada con `@keyframes` y `animation-delay` por posición (`:nth-child`), y se elevan con el hover mediante `transition`. Se usa `animation-fill-mode: backwards` para que la animación no bloquee el efecto del hover.
 - **Código organizado por secciones:** estado, elementos del DOM, utilidades, colores, paleta, toast, manejadores y eventos.
+[⬆️ Volver al índice](#-índice)
 
 ### Convenciones de código
 
 - HTML y CSS con identificadores en inglés; funciones y variables de JavaScript en español, en camelCase.
 - Commits siguiendo [Conventional Commits](https://www.conventionalcommits.org/es/) (`feat`, `style`, `fix`, `docs`, `refactor`, `chore`).
+[⬆️ Volver al índice](#-índice)
 
 ## 🤖 Uso de IA
 
 Durante el desarrollo se utilizó Claude (Anthropic) como tutor. La documentación de los prompts utilizados y sus resultados, con capturas, está disponible en: _(pendiente – link a Google Drive)_
+[⬆️ Volver al índice](#-índice)
 
 ## 👩‍💻 Autora
 
