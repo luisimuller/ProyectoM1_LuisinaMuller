@@ -59,14 +59,49 @@ header h1 {
   color: transparent;
 }
 
-header h1::after {
+.brand h1 {
+  margin-bottom: 0;
+}
+
+.logo {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex-shrink: 0;
+}
+
+header p {
+  color: var(--color-text);
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+header p::before {
   content: "";
   display: block;
   width: 60px;
   height: 4px;
-  margin: 0.5rem auto 0;
+  margin: 1rem auto 1.25rem;
   background-color: var(--color-accent);
   border-radius: 2px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  width: 3.5rem;
+  height: 3.5rem;
+  flex-shrink: 0;
+}
+
+.logo circle {
+  mix-blend-mode: multiply;
 }
 
 header p {
