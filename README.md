@@ -12,8 +12,8 @@ Aplicación web estática e interactiva que genera paletas de colores aleatorias
 - [x] Microfeedback visual (toast)
 - [x] Copiar el código HEX al portapapeles
 - [x] Bloqueo de colores
-- [X] Guardado de paletas en localStorage
-- [ ] Animaciones sutiles
+- [x] Guardado de paletas en localStorage
+- [x] Animaciones sutiles
 
 ## 🛠️ Tecnologías
 
@@ -74,6 +74,7 @@ Como es una app estática (HTML, CSS y JS sin dependencias), no requiere build. 
 - El toast usa `aria-live="polite"`, para que los lectores de pantalla anuncien los mensajes.
 - Atributo `lang="es"` en el documento.
 - Cada muestra de color es un `<button>` con `aria-label` ("Copiar #xxxxxx"), por lo que se puede copiar también con el teclado (Tab + Enter).
+- Se respeta la preferencia de **movimiento reducido** del sistema (`prefers-reduced-motion`), desactivando animaciones y transiciones.
 
 ### Diseño y paleta de marca
 
@@ -97,6 +98,7 @@ Como es una app estática (HTML, CSS y JS sin dependencias), no requiere build. 
 - **Toast reutilizable:** `mostrarToast(mensaje)` agrega y quita una clase con `classList` y `setTimeout`; la animación de entrada y salida la resuelve el CSS con `transition`.
 - **Bloqueo de colores:** cada tarjeta tiene un botón de candado (con `aria-pressed` y `aria-label`) que alterna el estado `bloqueado` del color. Al generar, los colores bloqueados se conservan en su posición y solo se reemplazan los demás. Si al reducir la cantidad se descartan colores bloqueados, el toast avisa cuántos.
 - **Paletas guardadas (localStorage):** la lista se guarda como texto con `JSON.stringify` y se recupera con `JSON.parse` al iniciar (con `[]` como valor por defecto). Cada paleta guardada se muestra como una tira de colores y se puede eliminar; después de cada cambio se vuelve a guardar la lista completa.
+- **Animaciones sutiles:** las tarjetas aparecen en cascada con `@keyframes` y `animation-delay` por posición (`:nth-child`), y se elevan con el hover mediante `transition`. Se usa `animation-fill-mode: backwards` para que la animación no bloquee el efecto del hover.
 - **Código organizado por secciones:** estado, elementos del DOM, utilidades, colores, paleta, toast, manejadores y eventos.
 
 ### Convenciones de código
