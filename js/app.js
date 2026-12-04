@@ -82,9 +82,15 @@ function actualizarCandado(candado, item, hex) {
   }
   candado.setAttribute("aria-pressed", item.bloqueado);
 }
+function mostrarCodigo(codigo, item) {
+  if (obtenerFormato() === "hsl") {
+    codigo.textContent = formatearHSL(item.hsl);
+  } else {
+    codigo.textContent = hslAHex(item.hsl);
+  }
+}
 
 function renderizarPaleta() {
-  const tipo = obtenerFormato();
   contenedorPaleta.innerHTML = "";
 
   for (const item of paleta) {
@@ -120,16 +126,18 @@ function renderizarPaleta() {
 
     const codigo = document.createElement("p");
     codigo.classList.add("color-code");
-    if (tipo === "hsl") {
-      codigo.textContent = formatearHSL(item.hsl);
-    } else {
-      codigo.textContent = hex;
-    }
+    mostrarCodigo(codigo, item);
 
     tarjeta.appendChild(muestra);
     tarjeta.appendChild(candado);
     tarjeta.appendChild(codigo);
     contenedorPaleta.appendChild(tarjeta);
+  }
+}
+function actualizarCodigos() {
+  const codigos = contenedorPaleta.querySelectorAll(".color-code");
+  for (let i = 0; i < paleta.length; i++) {
+    mostrarCodigo(codigos[i], paleta[i]);
   }
 }
 
@@ -255,7 +263,7 @@ botonGenerar.addEventListener("click", manejarGenerar);
 botonGuardar.addEventListener("click", guardarPaleta);
 
 for (const radio of radiosFormato) {
-  radio.addEventListener("change", renderizarPaleta);
+    radio.addEventListener("change", actualizarCodigos);
 }
 
 //? ===== Inicio =====
