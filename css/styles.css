@@ -64,18 +64,9 @@ header h1 {
 }
 
 .logo {
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
   flex-shrink: 0;
-}
-
-header p {
-  color: var(--color-text);
-  max-width: 640px;
-  margin: 0 auto;
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1.6;
 }
 
 header p::before {
@@ -95,12 +86,6 @@ header p::before {
   transform: translateX(-2.625rem);
 }
 
-.logo {
-  width: 3.5rem;
-  height: 3.5rem;
-  flex-shrink: 0;
-}
-
 .logo circle {
   mix-blend-mode: multiply;
 }
@@ -109,6 +94,9 @@ header p {
   color: var(--color-text-muted);
   max-width: 600px;
   margin: 0 auto;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 @media (max-width: 600px) {
@@ -285,14 +273,39 @@ button:hover {
   animation: aparecer 0.4s ease backwards;
 }
 
-.color-card:nth-child(2) { animation-delay: 0.05s; }
-.color-card:nth-child(3) { animation-delay: 0.1s; }
-.color-card:nth-child(4) { animation-delay: 0.15s; }
-.color-card:nth-child(5) { animation-delay: 0.2s; }
-.color-card:nth-child(6) { animation-delay: 0.25s; }
-.color-card:nth-child(7) { animation-delay: 0.3s; }
-.color-card:nth-child(8) { animation-delay: 0.35s; }
-.color-card:nth-child(9) { animation-delay: 0.4s; }
+.color-card:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.color-card:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.color-card:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.color-card:nth-child(5) {
+  animation-delay: 0.2s;
+}
+.color-card:nth-child(6) {
+  animation-delay: 0.25s;
+}
+.color-card:nth-child(7) {
+  animation-delay: 0.3s;
+}
+.color-card:nth-child(8) {
+  animation-delay: 0.35s;
+}
+.color-card:nth-child(9) {
+  animation-delay: 0.4s;
+}
+@keyframes latido {
+  50% {
+    scale: 1.06;
+  }
+}
+
+.color-card.latido {
+  animation: latido 0.3s ease;
+}
 
 .color-card {
   transition:

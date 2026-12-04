@@ -72,6 +72,16 @@ function obtenerFormato() {
   ).value;
   return tipoSeleccionado;
 }
+function actualizarCandado(candado, item, hex) {
+  if (item.bloqueado) {
+    candado.textContent = "🔒";
+    candado.setAttribute("aria-label", `Desbloquear ${hex}`);
+  } else {
+    candado.textContent = "🔓";
+    candado.setAttribute("aria-label", `Bloquear ${hex}`);
+  }
+  candado.setAttribute("aria-pressed", item.bloqueado);
+}
 
 function renderizarPaleta() {
   const tipo = obtenerFormato();
@@ -97,18 +107,15 @@ function renderizarPaleta() {
     candado.type = "button";
     candado.classList.add("lock-btn");
 
-    if (item.bloqueado) {
-      candado.textContent = "🔒";
-      candado.setAttribute("aria-label", `Desbloquear ${hex}`);
-    } else {
-      candado.textContent = "🔓";
-      candado.setAttribute("aria-label", `Bloquear ${hex}`);
-    }
-    candado.setAttribute("aria-pressed", item.bloqueado);
+    actualizarCandado(candado, item, hex);
 
     candado.addEventListener("click", () => {
       item.bloqueado = !item.bloqueado;
-      renderizarPaleta();
+      actualizarCandado(candado, item, hex);
+
+      tarjeta.classList.remove("latido");
+      void tarjeta.offsetWidth;
+      tarjeta.classList.add("latido");
     });
 
     const codigo = document.createElement("p");
