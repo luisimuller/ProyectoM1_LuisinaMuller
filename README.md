@@ -2,7 +2,9 @@
 
 Aplicación web estática e interactiva que genera paletas de colores aleatorias con un solo clic. Desarrollada como Proyecto Integrador del Módulo 1 de la carrera Full Stack de Henry, a partir del brief de la agencia de branding ficticia **Colorfly Studio**.
 
-🔗 **Demo:** [Ver Chromia Studio en vivo](https://luisimuller.github.io/ProyectoM1_LuisinaMuller/)
+🔗 🔗 **Demo:** [Ver Chromia Studio en vivo](https://luisimuller.github.io/ProyectoM1_LuisinaMuller/)
+
+🎬 **Flujo de la app (GIF):** [Ver la demostración en Google Drive](https://drive.google.com/file/d/1gtQZWOQ6Z2XAewwT4eOrH5fwqalfTRXG/view?usp=drive_link)
 
 ## 📑 Índice
 
@@ -24,6 +26,8 @@ Aplicación web estática e interactiva que genera paletas de colores aleatorias
 - [x] Copiar el código HEX al portapapeles
 - [x] Bloqueo de colores
 - [x] Guardado de paletas en localStorage
+- [x] Cargar y eliminar paletas guardadas
+- [x] Mejoras visuales de UI (logo, favicon, header y footer)
 - [x] Animaciones sutiles
 
 [⬆️ Volver al índice](#-índice)
@@ -48,7 +52,7 @@ ProyectoM1_LuisinaMuller/
 ├── js/
 │   └── app.js       → lógica e interactividad
 ├── img/
-│   └── logo.svg     → favicon
+│   └── logo.svg     → logo y favicon
 └── README.md        → documentación
 ```
 
@@ -65,6 +69,8 @@ ProyectoM1_LuisinaMuller/
 2. Abrir `index.html` en el navegador (o usar la extensión Live Server de VS Code).
 
 No requiere instalación de dependencias.
+
+[⬆️ Volver al índice](#-índice)
 
 ## 🚀 Despliegue
 
@@ -113,13 +119,15 @@ Como es una app estática (HTML, CSS y JS sin dependencias), no requiere build. 
 
 ### Lógica de la interfaz (DOM y eventos)
 
-- **Estado separado de la vista:** la paleta vive en un array de objetos (`{ hsl, bloqueado }`). `generarPaleta()` crea los datos y `renderizarPaleta()` solo los dibuja. Gracias a esto, al cambiar entre HSL y HEX se vuelve a dibujar la misma paleta sin generar colores nuevos.
+- **Estado separado de la vista:** la paleta vive en un array de objetos (`{ hsl, bloqueado }`). `generarPaleta()` crea los datos y `renderizarPaleta()` solo los dibuja. Gracias a esto, al cambiar entre HSL y HEX solo se actualiza el texto de los códigos, sin generar colores nuevos.
 - **Render dinámico:** cada tarjeta se crea con `createElement` y se agrega al contenedor con `appendChild`. El color de cada muestra se asigna con `style.backgroundColor` desde JavaScript porque es aleatorio y no puede definirse de antemano en el CSS; el resto del estilo está en `styles.css`, mediante clases.
-- **Eventos:** `click` en el botón para generar y `change` en los radios de formato para redibujar. El valor del `<select>` se convierte con `Number()`, porque los formularios siempre devuelven texto.
+- **Eventos:** `click` en el botón para generar y `change` en los radios de formato para actualizar los códigos. El valor del `<select>` se convierte con `Number()`, porque los formularios siempre devuelven texto.
 - **Toast reutilizable:** `mostrarToast(mensaje)` agrega y quita una clase con `classList` y `setTimeout`; la animación de entrada y salida la resuelve el CSS con `transition`.
 - **Bloqueo de colores:** cada tarjeta tiene un botón de candado (con `aria-pressed` y `aria-label`) que alterna el estado `bloqueado` del color. Al generar, los colores bloqueados se conservan en su posición y solo se reemplazan los demás. Si al reducir la cantidad se descartan colores bloqueados, el toast avisa cuántos.
-- **Paletas guardadas (localStorage):** la lista se guarda como texto con `JSON.stringify` y se recupera con `JSON.parse` al iniciar (con `[]` como valor por defecto). Cada paleta guardada se muestra como una tira de colores y se puede eliminar; después de cada cambio se vuelve a guardar la lista completa.
+- **Paletas guardadas (localStorage):** la lista se guarda como texto con `JSON.stringify` y se recupera con `JSON.parse` al iniciar (con `[]` como valor por defecto). Cada paleta guardada se muestra como una tira de colores y se puede cargar en la paleta actual o eliminar; después de cada cambio se vuelve a guardar la lista completa.
 - **Animaciones sutiles:** las tarjetas aparecen en cascada con `@keyframes` y `animation-delay` por posición (`:nth-child`), y se elevan con el hover mediante `transition`. Se usa `animation-fill-mode: backwards` para que la animación no bloquee el efecto del hover.
+- **Actualizar solo lo que cambia:** al bloquear un color se actualiza solo su candado y esa tarjeta hace una animación corta, y al cambiar de formato solo cambia el texto de los códigos. Así se evita redibujar toda la paleta y repetir la animación de entrada en todas las tarjetas.
+- **Cache busting:** las rutas del CSS y del JS llevan un parámetro de versión (`?v=`) para que el navegador descargue siempre la última versión publicada en GitHub Pages.
 - **Código organizado por secciones:** estado, elementos del DOM, utilidades, colores, paleta, toast, manejadores y eventos.
 
 ### Convenciones de código
