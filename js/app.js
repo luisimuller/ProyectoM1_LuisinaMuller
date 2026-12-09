@@ -252,10 +252,13 @@ function cargarPaleta(paletaGuardada) {
 }
 
 function eliminarPaleta(posicion) {
-  paletasGuardadas.splice(posicion, 1);
-  guardarEnStorage();
-  renderizarGuardadas();
-  mostrarToast("Paleta eliminada");
+  const confirmaEliminar = confirm("¿Seguro que querés eliminar esta paleta?");
+  if (confirmaEliminar) {
+    paletasGuardadas.splice(posicion, 1);
+    guardarEnStorage();
+    renderizarGuardadas();
+    mostrarToast("Paleta eliminada");
+  }
 }
 
 //? ===== Eventos =====
@@ -263,7 +266,7 @@ botonGenerar.addEventListener("click", manejarGenerar);
 botonGuardar.addEventListener("click", guardarPaleta);
 
 for (const radio of radiosFormato) {
-    radio.addEventListener("change", actualizarCodigos);
+  radio.addEventListener("change", actualizarCodigos);
 }
 
 //? ===== Inicio =====
