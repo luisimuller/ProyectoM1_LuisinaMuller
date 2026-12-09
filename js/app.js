@@ -11,6 +11,9 @@ const botonGuardar = document.getElementById("save-btn");
 const radiosFormato = document.querySelectorAll('input[name="color-format"]');
 const listaGuardadas = document.getElementById("saved-palettes");
 const toast = document.getElementById("toast");
+const dialogo = document.getElementById("dialogo-eliminar");
+const btnEliminar = document.getElementById("confirm-eliminar");
+const btnCancelar = document.getElementById("cancel-eliminar");
 
 //? ===== Utilidades =====
 function obtenerEnteroAleatorio(min, max) {
@@ -251,7 +254,7 @@ function cargarPaleta(paletaGuardada) {
   mostrarToast("Paleta cargada");
 }
 
-function eliminarPaleta(posicion) {
+/* function eliminarPaleta(posicion) {
   const confirmaEliminar = confirm("¿Seguro que querés eliminar esta paleta?");
   if (confirmaEliminar) {
     paletasGuardadas.splice(posicion, 1);
@@ -259,7 +262,26 @@ function eliminarPaleta(posicion) {
     renderizarGuardadas();
     mostrarToast("Paleta eliminada");
   }
+} */
+
+let posicionAEliminar;
+
+function eliminarPaleta(posicion) {
+  posicionAEliminar = posicion;
+  dialogo.showModal();
 }
+
+btnEliminar.addEventListener("click", () => {
+  paletasGuardadas.splice(posicionAEliminar, 1);
+  guardarEnStorage();
+  renderizarGuardadas();
+  mostrarToast("Paleta eliminada");
+  dialogo.close();
+});
+
+btnCancelar.addEventListener("click", () => {
+  dialogo.close();
+});
 
 //? ===== Eventos =====
 botonGenerar.addEventListener("click", manejarGenerar);
